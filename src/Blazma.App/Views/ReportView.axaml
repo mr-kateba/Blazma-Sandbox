@@ -752,7 +752,7 @@
             </DockPanel>
           </TabItem>
 
-          <!-- 10 Ask Blazma / AI .................................................... -->
+          <!-- 10 Ask Nakhla / AI .................................................... -->
           <TabItem Header="{l:T TabAsk}">
             <Grid ColumnDefinitions="*,16,300">
               <Border Classes="card">
@@ -776,7 +776,7 @@
                     <StackPanel Spacing="12">
                       <StackPanel Orientation="Horizontal" Spacing="10">
                         <Path Classes="icon" Data="{StaticResource IconChat}" Stroke="{DynamicResource AccentTextBrush}" />
-                        <TextBlock Classes="h3" Text="Ask Blazma" FlowDirection="LeftToRight" />
+                        <TextBlock Classes="h3" Text="Ask Nakhla" FlowDirection="LeftToRight" />
                       </StackPanel>
                       <TextBlock Classes="caption" Text="{l:T AskIntro}" />
                       <ItemsControl ItemsSource="{Binding Chat}">

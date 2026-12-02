@@ -9,21 +9,9 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Build and test (Linux)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10.0.x
-      - run: dotnet build Blazma.Sandbox.slnx -c Release
-      - run: dotnet test Blazma.Sandbox.slnx -c Release --no-build
-
   package:
-    name: Package (Windows x64)
+    name: Build, test and package (Windows x64)
     runs-on: windows-latest
-    needs: test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -32,10 +20,10 @@ jobs:
       - run: pwsh scripts/publish.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: BlazmaSandbox-win-x64
-          path: publish/BlazmaSandbox
+          name: NakhlaSandbox-win-x64
+          path: publish/NakhlaSandbox
       - uses: actions/upload-artifact@v4
         with:
-          name: BlazmaSandbox-setup
-          path: publish/BlazmaSandbox-*-setup.exe
+          name: NakhlaSandbox-setup
+          path: publish/NakhlaSandbox-*-setup.exe
           if-no-files-found: error

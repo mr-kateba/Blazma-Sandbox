@@ -1,4 +1,4 @@
-# بنية Blazma Sandbox
+# بنية Nakhla Sandbox
 
 **العربية** · [English](ARCHITECTURE.en.md)
 
@@ -35,7 +35,7 @@ src/
   Blazma.Agent          in-sandbox ETW agent (win-x64, self-contained)
   Blazma.Storage        SQLite repository, settings store, paths
   Blazma.Reporting      HTML, JSON, indicator CSV, redaction
-  Blazma.Intelligence   Ask Blazma, AI and reputation extension points
+  Blazma.Intelligence   Ask Nakhla Sandbox, AI and reputation extension points
   Blazma.App            Avalonia UI, design system, localization
   Blazma.Cli            "blazma" command line (static, analyze, batch, export)
 tests/                  Analysis, Sandbox, Integration, App
@@ -128,7 +128,7 @@ Windows يعيد استخدام أرقام PID)، `ProcessName`، `Target`، `De
 
 ## التخزين
 
-SQLite (WAL) في `%LOCALAPPDATA%\Blazma\Sandbox\blazma-sandbox.db`، مع ترحيلات (migrations) ذات إصدارات.
+SQLite (WAL) في `%LOCALAPPDATA%\Nakhla\Sandbox\blazma-sandbox.db (or %LOCALAPPDATA%\Nakhla\Sandbox for installs from before the rename)`، مع ترحيلات (migrations) ذات إصدارات.
 
 | الجدول | الغرض | الفهارس |
 |---|---|---|
@@ -147,12 +147,12 @@ SQLite (WAL) في `%LOCALAPPDATA%\Blazma\Sandbox\blazma-sandbox.db`، مع تر�
 
 ## الواجهة
 
-Avalonia 12 (الإطار نفسه المستخدم في Blazma Crosshair)، وMVVM باستخدام CommunityToolkit.Mvvm، وحقن الاعتماديات (DI) باستخدام
+Avalonia 12 (الإطار نفسه المستخدم في Nakhla Sandbox Crosshair)، وMVVM باستخدام CommunityToolkit.Mvvm، وحقن الاعتماديات (DI) باستخدام
 Microsoft.Extensions.DependencyInjection، وسجلات منظّمة باستخدام Serilog (JSON مضغوط، دون أي محتوى
 من العينات).
 
-- **نظام التصميم** (`Styles/Tokens.axaml`، `Styles/Controls.axaml`): رموز التصميم (tokens) الخاصة بعائلة Blazma (أسطح
-  بلون الجرافيت، وبرتقالي Blazma `#FF6D00`، وشعار سداسي)، وأصناف الطباعة، والبطاقات، والمفاتيح (الأزرار)،
+- **نظام التصميم** (`Styles/Tokens.axaml`، `Styles/Controls.axaml`): رموز التصميم (tokens) الخاصة بعائلة Nakhla Sandbox (أسطح
+  بلون الجرافيت، وبرتقالي Nakhla Sandbox `#FF6D00`، وشعار سداسي)، وأصناف الطباعة، والبطاقات، والمفاتيح (الأزرار)،
   والرقاقات (chips)، والشارات، والتبويبات؛ وعناصر التحكم `RiskBadge` و`ScoreRing` و`LogoMark`. البرتقالي للهوية فقط؛ أما الخطورة
   فتستخدم الكهرماني والأحمر والأخضر **مع أشكال وكلمات**، ولا تعتمد على اللون وحده أبدًا.
 - **ThemeService** يبدّل فُرَش الرموز بين السمات الداكنة (Dark) ومنتصف الليل (Midnight) والفاتحة (Light)، ويشتق تدرّج لون التمييز، والكثافة،
@@ -175,7 +175,7 @@ JSON. نظام الإضافات (plugins) لم يُبنَ عن قصد إلى أ�
 
 | القرار | السبب |
 |---|---|
-| Avalonia بدلًا من WinUI 3 / WPF | تحكم كامل في المظهر (هوية Blazma)، ودعم حقيقي للكتابة من اليمين إلى اليسار (RTL)، واختبارات ولقطات شاشة دون واجهة رسومية (headless) في CI، ونشر كملف واحد، كما أن Blazma Crosshair يستخدمه بالفعل. |
+| Avalonia بدلًا من WinUI 3 / WPF | تحكم كامل في المظهر (هوية Nakhla Sandbox)، ودعم حقيقي للكتابة من اليمين إلى اليسار (RTL)، واختبارات ولقطات شاشة دون واجهة رسومية (headless) في CI، ونشر كملف واحد، كما أن Nakhla Sandbox Crosshair يستخدمه بالفعل. |
 | Windows Sandbox كأول مزوّد | مدمج في Windows، ومعزول بالـ hypervisor، ويُستخدم مرة واحدة، ولا توجد صور (images) تحتاج إلى إدارة. |
 | قناة قائمة على الملفات بدلًا من الشبكة | تبقي البيئة المعزولة بلا شبكة. `out/` هو المسار الوحيد القابل للكتابة، ويُحلَّل على أنه عدائي. |
 | مخرجات موقّعة بـ HMAC، مع حذف المفتاح قبل تشغيل العينة | العينة التي تريد تزوير بيانات المراقبة يجب أن تستخرج المفتاح أولًا من ذاكرة الوكيل. |

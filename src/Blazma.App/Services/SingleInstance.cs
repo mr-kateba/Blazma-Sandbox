@@ -5,7 +5,7 @@ using System.Text;
 namespace Blazma.App.Services;
 
 /// <summary>
-/// Keeps one Blazma window per user. A second launch (for example "Analyze with Blazma Sandbox"
+/// Keeps one Nakhla Sandbox window per user. A second launch (for example "Analyze with Nakhla Sandbox"
 /// in Explorer while the app is open) hands its file to the running window and exits. The pipe
 /// is limited to the current user, and a message can only ask to prepare an existing file on the
 /// New Analysis screen; nothing is ever run from it.
@@ -33,7 +33,7 @@ public sealed class SingleInstance : IDisposable
     public static string NameFor(string? scope = null)
     {
         var who = $"{Environment.UserDomainName}\\{Environment.UserName}|{scope}";
-        return "BlazmaSandbox." + Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(who)))[..16];
+        return "NakhlaSandbox." + Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(who)))[..16];
     }
 
     public static SingleInstance Acquire(string? scope = null) => new(NameFor(scope));

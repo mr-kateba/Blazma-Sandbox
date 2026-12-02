@@ -201,7 +201,7 @@ public sealed partial class LiveAnalysisViewModel : PageViewModel
         // Enough to troubleshoot, without file contents or personal data.
         var lines = new List<string>
         {
-            $"Blazma Sandbox {typeof(LiveAnalysisViewModel).Assembly.GetName().Version?.ToString(3)}",
+            $"Nakhla Sandbox {typeof(LiveAnalysisViewModel).Assembly.GetName().Version?.ToString(3)}",
             $"OS: {Environment.OSVersion.VersionString} ({System.Runtime.InteropServices.RuntimeInformation.OSArchitecture})",
             $".NET: {Environment.Version}",
             $"Error: {ex.GetType().Name}",

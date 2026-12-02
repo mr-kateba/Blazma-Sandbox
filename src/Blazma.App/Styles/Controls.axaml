@@ -1,7 +1,7 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!--
-    The Blazma design system. Pages use these classes instead of styling controls
+    The Nakhla design system. Pages use these classes instead of styling controls
     locally: typography (h1, h2, section, caption, mono, num), surfaces (card, field),
     keys (Button default, .primary, .ghost, .danger, .nav, .chip), badges, tabs.
     Transitions only apply under an element with the .motion class, so turning off
@@ -10,27 +10,30 @@
 
   <!-- Typography ........................................................ -->
   <Style Selector="TextBlock.h1">
+    <Setter Property="FontFamily" Value="{DynamicResource HeadingFont}" />
     <Setter Property="FontSize" Value="26" />
     <Setter Property="FontWeight" Value="Bold" />
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
   <Style Selector="TextBlock.h2">
+    <Setter Property="FontFamily" Value="{DynamicResource HeadingFont}" />
     <Setter Property="FontSize" Value="18" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
   <Style Selector="TextBlock.h3">
+    <Setter Property="FontFamily" Value="{DynamicResource HeadingFont}" />
     <Setter Property="FontSize" Value="14.5" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
-  <!-- Section heading: tracked-out caps in accent text, the family's instrument-panel voice. -->
+  <!-- Section heading: small tracked-out caps in muted text. -->
   <Style Selector="TextBlock.section">
     <Setter Property="FontFamily" Value="{DynamicResource MonoFont}" />
     <Setter Property="FontSize" Value="11" />
     <Setter Property="FontWeight" Value="Medium" />
     <Setter Property="LetterSpacing" Value="1.6" />
-    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
   </Style>
   <!-- Arabic is cursive: letter-spacing and a Latin-only mono face would break letter joining. -->
   <Style Selector=".rtl TextBlock.section">
@@ -81,7 +84,6 @@
   </Style>
   <Style Selector="Border.card.clickable:pointerover">
     <Setter Property="Background" Value="{DynamicResource PanelHoverBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource RuleStrongBrush}" />
   </Style>
   <Style Selector=".motion Border.card.clickable">
     <Setter Property="Transitions">
@@ -94,7 +96,7 @@
     <Setter Property="Background" Value="{DynamicResource FieldBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource RuleBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CornerRadius" Value="2" />
     <Setter Property="Padding" Value="10,8" />
   </Style>
   <Style Selector="Border.rule">
@@ -106,7 +108,7 @@
     <Setter Property="Width" Value="1" />
   </Style>
   <Style Selector="Border.banner">
-    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="CornerRadius" Value="2" />
     <Setter Property="Padding" Value="12,8" />
     <Setter Property="BorderThickness" Value="1" />
   </Style>
@@ -116,16 +118,16 @@
   </Style>
   <Style Selector="Border.banner.warn">
     <Setter Property="Background" Value="{DynamicResource WarnSoftBrush}" />
-    <Setter Property="BorderBrush" Value="#6B5212" />
+    <Setter Property="BorderBrush" Value="{DynamicResource WarnRimBrush}" />
   </Style>
   <Style Selector="Border.banner.danger">
     <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
-    <Setter Property="BorderBrush" Value="#6B2A2C" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DangerRimBrush}" />
   </Style>
 
   <!-- Badges: shape + text + colour, never colour alone ................. -->
   <Style Selector="Border.badge">
-    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="CornerRadius" Value="2" />
     <Setter Property="Padding" Value="8,1" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="{DynamicResource RuleBrush}" />
@@ -154,9 +156,9 @@
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
   <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource AccentRimBrush}" />
-    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource PanelHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource RuleStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
   <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
@@ -172,7 +174,7 @@
     <Setter Property="Padding" Value="18,9" />
   </Style>
   <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource AccentRimBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
   </Style>
@@ -189,7 +191,7 @@
 
   <Style Selector="Button.danger">
     <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
-    <Setter Property="BorderBrush" Value="#6B2A2C" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DangerRimBrush}" />
   </Style>
 
   <Style Selector="Button.link">
@@ -200,7 +202,7 @@
   </Style>
   <Style Selector="Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
 
   <!-- Sidebar navigation key -->
@@ -211,7 +213,7 @@
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="Padding" Value="12,9" />
-    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="CornerRadius" Value="2" />
   </Style>
   <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
@@ -228,7 +230,7 @@
     <Setter Property="Stroke" Value="{DynamicResource MutedBrush}" />
   </Style>
   <Style Selector="Button.nav.active Path.icon">
-    <Setter Property="Stroke" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="Stroke" Value="{DynamicResource TextBrush}" />
   </Style>
   <Style Selector="Button.nav Border.navbar">
     <Setter Property="Background" Value="Transparent" />
@@ -260,7 +262,7 @@
     <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource RuleStrongBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="CornerRadius" Value="2" />
     <Setter Property="Padding" Value="12,4" />
     <Setter Property="FontSize" Value="12" />
     <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
@@ -272,8 +274,8 @@
     <Setter Property="BorderBrush" Value="{DynamicResource OutlineBrush}" />
   </Style>
   <Style Selector="ToggleButton.chip:checked /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource PanelHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TextBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
 
@@ -282,7 +284,7 @@
     <Setter Property="Background" Value="{DynamicResource FieldBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource RuleStrongBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CornerRadius" Value="2" />
     <Setter Property="FontSize" Value="13" />
   </Style>
   <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
@@ -296,7 +298,7 @@
   <Style Selector="ComboBox">
     <Setter Property="Background" Value="{DynamicResource FieldBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource RuleStrongBrush}" />
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CornerRadius" Value="2" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="MinWidth" Value="160" />
   </Style>
@@ -310,7 +312,7 @@
   <Style Selector="ListBox.rows ListBoxItem">
     <Setter Property="Padding" Value="12,7" />
     <Setter Property="MinHeight" Value="0" />
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CornerRadius" Value="2" />
   </Style>
   <Style Selector="ListBox.rows ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource PanelHoverBrush}" />
@@ -335,7 +337,7 @@
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
   </Style>
 
-  <!-- Tabs: underline on the selected header, accent coloured. -->
+  <!-- Tabs: yellow underline on the selected header. -->
   <Style Selector="TabControl">
     <Setter Property="Padding" Value="0,14,0,0" />
   </Style>

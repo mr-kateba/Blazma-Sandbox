@@ -46,7 +46,7 @@ public partial class YaraRuleGeneratorTests
 
         Assert.StartsWith("// Draft YARA rule", rule, StringComparison.Ordinal);
         Assert.Contains("rule Blazma_Draft_setup_", rule, StringComparison.Ordinal);
-        Assert.Contains("author = \"Blazma Sandbox (generated)\"", rule, StringComparison.Ordinal);
+        Assert.Contains("author = \"Nakhla Sandbox (generated)\"", rule, StringComparison.Ordinal);
         Assert.Contains("date = \"2026-10-07\"", rule, StringComparison.Ordinal);
         Assert.Contains($"sha256 = \"{report.Sample.Sha256}\"", rule, StringComparison.Ordinal);
         Assert.Contains("imphash = \"f34d5f2d4577ed6d9ceec516c1f5a744\"", rule, StringComparison.Ordinal);

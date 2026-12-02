@@ -59,7 +59,7 @@ public sealed class VirusTotalReputationProvider : HashReputationProvider
         if (status == HttpStatusCode.NotFound) return Result(ReputationVerdict.NotFound);
         if (status != HttpStatusCode.OK) return Failed($"VirusTotal returned HTTP {(int)status}.");
         if (json is not { } root || SafeText.Object(root, "data") is not { } data || SafeText.Object(data, "attributes") is not { } attributes)
-            return Failed("VirusTotal sent a response Blazma could not read.");
+            return Failed("VirusTotal sent a response Nakhla Sandbox could not read.");
 
         int? detections = null, engines = null;
         var verdict = ReputationVerdict.Unknown;

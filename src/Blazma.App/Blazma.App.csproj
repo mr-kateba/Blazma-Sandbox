@@ -1,16 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    The desktop UI (Avalonia, like Blazma Crosshair). It only orchestrates: analysis,
+    The desktop UI (Avalonia). It only orchestrates: analysis,
     storage, reporting and sandbox code live in their own projects and are injected.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <RootNamespace>Blazma.App</RootNamespace>
-    <AssemblyName>BlazmaSandbox</AssemblyName>
+    <AssemblyName>NakhlaSandbox</AssemblyName>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <NoWarn>$(NoWarn);CA1416;CA2000;CA1001</NoWarn>
-    <ApplicationIcon>..\..\assets\blazma-sandbox.ico</ApplicationIcon>
+    <ApplicationIcon>..\..\assets\nakhla-sandbox.ico</ApplicationIcon>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile Condition="'$(RuntimeIdentifier)' != ''">true</EnableCompressionInSingleFile>
   </PropertyGroup>
@@ -21,7 +21,9 @@
   </PropertyGroup>
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
-    <AvaloniaResource Include="..\..\assets\blazma-sandbox.ico" Link="Assets\blazma-sandbox.ico" />
+    <AvaloniaResource Include="..\..\assets\nakhla-sandbox.ico" Link="Assets\nakhla-sandbox.ico" />
+    <!-- One copy of the fonts, shared with the PDF exporter (SIL OFL, see assets/fonts). -->
+    <AvaloniaResource Include="..\..\assets\fonts\*.ttf" Link="Assets\Fonts\%(Filename)%(Extension)" />
     <EmbeddedResource Include="Localization\*.json" />
   </ItemGroup>
   <ItemGroup>

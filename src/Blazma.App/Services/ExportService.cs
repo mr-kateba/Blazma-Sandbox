@@ -19,7 +19,7 @@ public sealed class ExportService(SettingsService settings, FileDialogService fi
             ReportFormat.Pdf => new PdfReportExporter(),
             _ => new HtmlReportExporter(),
         };
-        var name = $"{Path.GetFileNameWithoutExtension(result.Sample.FileName)}-blazma-{result.StartedAt:yyyyMMdd-HHmm}{exporter.FileExtension}";
+        var name = $"{Path.GetFileNameWithoutExtension(result.Sample.FileName)}-nakhla-{result.StartedAt:yyyyMMdd-HHmm}{exporter.FileExtension}";
         var path = await files.PickSaveAsync(name, exporter.FileExtension, settings.Current.Reports.DefaultExportFolder ?? paths.Exports);
         if (path is null) return;
         var r = settings.Current.Reports;

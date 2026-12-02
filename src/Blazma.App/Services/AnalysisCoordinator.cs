@@ -103,11 +103,11 @@ public sealed class AnalysisCoordinator(
     /// by a hostile file cannot reach the UI process. Never executes the sample.
     /// </summary>
     public Task<StaticReport> AnalyzeStaticAsync(string path, CancellationToken ct, string? archivePassword = null) =>
-        StaticWorker.AnalyzeAsync(path, StaticOptions(archivePassword), BlazmaJson.Options, "BlazmaSandbox.dll", ct);
+        StaticWorker.AnalyzeAsync(path, StaticOptions(archivePassword), BlazmaJson.Options, "NakhlaSandbox.dll", ct);
 
     /// <summary>Extracts one archive entry in the helper process into a fresh folder under the work folder.</summary>
     public Task<string> ExtractArchiveEntryAsync(string archivePath, string entryPath, string? password, CancellationToken ct) =>
-        StaticWorker.ExtractAsync(archivePath, entryPath, password, Path.Combine(paths.Work, "extracted", Guid.NewGuid().ToString("N")), "BlazmaSandbox.dll", ct);
+        StaticWorker.ExtractAsync(archivePath, entryPath, password, Path.Combine(paths.Work, "extracted", Guid.NewGuid().ToString("N")), "NakhlaSandbox.dll", ct);
 
     /// <summary>A URL sample is a small text file holding the address; its hashes are of that text.</summary>
     public async Task<string> WriteUrlSampleAsync(string url, CancellationToken ct)

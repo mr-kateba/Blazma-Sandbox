@@ -23,7 +23,7 @@ public class MispExporterTests
         var ev = Event(new MispExporter().Build(a, TestData.Options()));
 
         Assert.True(Guid.TryParse(ev.GetProperty("uuid").GetString(), out _));
-        Assert.StartsWith("[DEMO] Blazma Sandbox analysis of setup.exe: Critical behavior", ev.GetProperty("info").GetString(), StringComparison.Ordinal);
+        Assert.StartsWith("[DEMO] Nakhla Sandbox analysis of setup.exe: Critical behavior", ev.GetProperty("info").GetString(), StringComparison.Ordinal);
         Assert.Equal("2026-10-07", ev.GetProperty("date").GetString());
         Assert.Equal("1", ev.GetProperty("threat_level_id").GetString());
         Assert.Equal("2", ev.GetProperty("analysis").GetString());

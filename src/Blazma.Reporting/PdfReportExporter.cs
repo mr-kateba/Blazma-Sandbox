@@ -47,16 +47,17 @@ public sealed class PdfReportExporter : IReportExporter
     private const string Sans = "IBM Plex Sans Arabic";
     private const string Mono = "IBM Plex Mono";
 
-    private static readonly Color Ink = Color.FromHex("#1C1C22");
-    private static readonly Color Muted = Color.FromHex("#5F5F6B");
-    private static readonly Color Rule = Color.FromHex("#E2E2E8");
-    private static readonly Color Soft = Color.FromHex("#F6F6F8");
-    private static readonly Color Accent = Color.FromHex("#FF6D00");
-    private static readonly Color AccentSoft = Color.FromHex("#FFF1E5");
-    private static readonly Color Ok = Color.FromHex("#0E9F6E");
-    private static readonly Color Warn = Color.FromHex("#C27C00");
-    private static readonly Color Danger = Color.FromHex("#E5383B");
-    private static readonly Color Crit = Color.FromHex("#C9184A");
+    private static readonly Color Ink = Color.FromHex("#0B0B0C");
+    private static readonly Color Muted = Color.FromHex("#55554F");
+    private static readonly Color Rule = Color.FromHex("#DEDED8");
+    private static readonly Color Soft = Color.FromHex("#F3F3F0");
+    // Yellow is a fill only; accent-coloured text on paper uses the dark gold.
+    private static readonly Color Accent = Color.FromHex("#7A5C00");
+    private static readonly Color AccentSoft = Color.FromHex("#FBF3D2");
+    private static readonly Color Ok = Color.FromHex("#11804F");
+    private static readonly Color Warn = Color.FromHex("#B86200");
+    private static readonly Color Danger = Color.FromHex("#C9372C");
+    private static readonly Color Crit = Color.FromHex("#A32A20");
 
     /// <summary>Registers the embedded fonts once and turns off anything that reads the machine's fonts.</summary>
     private static void EnsureSetup()
@@ -112,7 +113,7 @@ public sealed class PdfReportExporter : IReportExporter
                 row.ConstantItem(8);
                 row.RelativeItem().Column(c =>
                 {
-                    c.Item().Text("BLAZMA SANDBOX").FontColor(Accent).Bold().LetterSpacing(0.15f).FontSize(10);
+                    c.Item().Text("NAKHLA SANDBOX").FontColor(Ink).Bold().LetterSpacing(0.15f).FontSize(10);
                     c.Item().Text(t.Title).FontColor(Muted).FontSize(8.5f);
                 });
                 row.AutoItem().AlignMiddle().Text(Ltr(a.StartedAt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " UTC")).FontFamily(Mono).FontSize(8).FontColor(Muted);
@@ -122,7 +123,7 @@ public sealed class PdfReportExporter : IReportExporter
             {
                 col.Spacing(10);
                 if (a.IsDemo) col.Item().Element(Banner(AccentSoft, Accent)).Text(t.Demo).Bold().FontColor(Accent);
-                if (a.MonitoringInterrupted) col.Item().Element(Banner(Color.FromHex("#FFF6DB"), Warn)).Text(t.Interrupted).Bold().FontColor(Warn);
+                if (a.MonitoringInterrupted) col.Item().Element(Banner(Color.FromHex("#FBEFDF"), Warn)).Text(t.Interrupted).Bold().FontColor(Warn);
 
                 // Overview: score card + file details
                 col.Item().Row(row =>
@@ -316,10 +317,10 @@ public sealed class PdfReportExporter : IReportExporter
         }));
         document.WithMetadata(new DocumentMetadata
         {
-            Title = $"{a.Sample.FileName} · Blazma Sandbox",
-            Author = "Blazma Sandbox",
-            Creator = "Blazma Sandbox",
-            Producer = "Blazma Sandbox",
+            Title = $"{a.Sample.FileName} · Nakhla Sandbox",
+            Author = "Nakhla Sandbox",
+            Creator = "Nakhla Sandbox",
+            Producer = "Nakhla Sandbox",
             Subject = t.Title,
             Language = lang,
         });
@@ -379,5 +380,5 @@ public sealed class PdfReportExporter : IReportExporter
         _ => Muted,
     };
 
-    private const string LogoSvg = """<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB300"/><stop offset="1" stop-color="#FF3D00"/></linearGradient></defs><path d="M50,3 L91,26.5 L91,73.5 L50,97 L9,73.5 L9,26.5 Z" fill="url(#hx)"/><path d="M50,24 L72,36 L72,62 L50,74 L28,62 L28,36 Z M28,36 L50,48 L72,36 M50,48 L50,74" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>""";
+    private const string LogoSvg = """<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#F5C518"/><path d="M24 8l14 8v16l-14 8-14-8V16zM10 16l14 8 14-8M24 24v16" fill="none" stroke="#0B0B0C" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/></svg>""";
 }

@@ -72,7 +72,7 @@ public static class StaticWorker
 
     private static async Task<string> RunHelperAsync(IReadOnlyList<string> args, string managedEntryDll, CancellationToken cancellationToken)
     {
-        var exe = Environment.ProcessPath ?? throw new InvalidOperationException("Cannot locate the Blazma executable.");
+        var exe = Environment.ProcessPath ?? throw new InvalidOperationException("Cannot locate the Nakhla Sandbox executable.");
         var psi = new ProcessStartInfo(exe)
         {
             RedirectStandardOutput = true,

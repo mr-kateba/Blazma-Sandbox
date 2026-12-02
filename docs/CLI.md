@@ -4,20 +4,20 @@
 
 <div dir="rtl">
 
-تُثبَّت الأداة `blazma` بجانب `BlazmaSandbox.exe`. وهي تستخدم بيئات التحليل نفسها والقواعد
+تُثبَّت الأداة `nakhla-sandbox` بجانب `NakhlaSandbox.exe` (والاسم القديم `blazma` ما زال يعمل). وهي تستخدم بيئات التحليل نفسها والقواعد
 ومجلد YARA والإعدادات نفسها التي يستخدمها التطبيق، وتظهر تحليلاتها في سجل التطبيق (History).
 نصوص المساعدة والرسائل بالعربية افتراضيًا؛ أضف `--lang en` لعرضها بالإنجليزية.
 
 </div>
 
 ```
-blazma static  <file> [--json] [--password <p>]
-blazma analyze <file> [options]
-blazma batch   <folder> [options] [--recursive] [--summary results.csv]
-blazma list    [--limit 20] [--json]
-blazma export  <analysis-id> --format html|pdf|json|stix|misp|sigma|yara --out <path>
-blazma envs    [--json]
-blazma help | version
+nakhla-sandbox static  <file> [--json] [--password <p>]
+nakhla-sandbox analyze <file> [options]
+nakhla-sandbox batch   <folder> [options] [--recursive] [--summary results.csv]
+nakhla-sandbox list    [--limit 20] [--json]
+nakhla-sandbox export  <analysis-id> --format html|pdf|json|stix|misp|sigma|yara --out <path>
+nakhla-sandbox envs    [--json]
+nakhla-sandbox help | version
 ```
 
 <div dir="rtl">
@@ -28,31 +28,31 @@ blazma help | version
 
 ```powershell
 # What is this file? Nothing is run.
-blazma static .\invoice.exe
+nakhla-sandbox static .\invoice.exe
 
 # Run it in Windows Sandbox for the standard two minutes, with the simulated internet.
-blazma analyze .\invoice.exe --report invoice.html
+nakhla-sandbox analyze .\invoice.exe --report invoice.html
 
 # A sample shared as an encrypted ZIP (the password "infected" is tried automatically).
-blazma static  .\sample.zip
-blazma analyze .\sample.zip --entry payload/setup.exe
+nakhla-sandbox static  .\sample.zip
+nakhla-sandbox analyze .\sample.zip --entry payload/setup.exe
 
 # A folder of samples overnight in a virtual machine, with a CSV summary.
-blazma batch .\inbox --env virtualbox --profile deep --summary results.csv
+nakhla-sandbox batch .\inbox --env virtualbox --profile deep --summary results.csv
 
 # Indicators for your SIEM or threat-intelligence platform.
-blazma export 31790d6c --format stix --out invoice.stix.json
+nakhla-sandbox export 31790d6c --format stix --out invoice.stix.json
 ```
 
 <div dir="rtl">
 
 ما تفعله هذه الأمثلة بالترتيب:
 
-- `blazma static`: يعرض ما هو هذا الملف، دون تشغيل أي شيء.
-- `blazma analyze ... --report`: يشغّل الملف في Windows Sandbox لمدة الدقيقتين المعتادتين، مع الإنترنت المحاكى.
+- `nakhla-sandbox static`: يعرض ما هو هذا الملف، دون تشغيل أي شيء.
+- `nakhla-sandbox analyze ... --report`: يشغّل الملف في Windows Sandbox لمدة الدقيقتين المعتادتين، مع الإنترنت المحاكى.
 - عينة مُشارَكة في ملف ZIP مشفّر: تُجرَّب كلمة المرور `infected` تلقائيًا، ويحدّد `--entry` الملف الذي يُشغَّل من داخل الأرشيف.
-- `blazma batch`: يحلّل مجلدًا من العينات طوال الليل داخل جهاز افتراضي، مع ملخص بصيغة CSV.
-- `blazma export --format stix`: يصدّر المؤشرات إلى نظام SIEM أو منصة استخبارات التهديدات لديك.
+- `nakhla-sandbox batch`: يحلّل مجلدًا من العينات طوال الليل داخل جهاز افتراضي، مع ملخص بصيغة CSV.
+- `nakhla-sandbox export --format stix`: يصدّر المؤشرات إلى نظام SIEM أو منصة استخبارات التهديدات لديك.
 
 ## خيارات التحليل
 
@@ -82,7 +82,7 @@ blazma export 31790d6c --format stix --out invoice.stix.json
 | 30 | سلوك حرج |
 | 1 | خطأ (فشل التحليل، أو تعذّرت قراءة ملف) |
 | 2 | خطأ في طريقة الاستخدام |
-| 3 | بيئة التحليل غير جاهزة (يوضّح `blazma envs` السبب) |
+| 3 | بيئة التحليل غير جاهزة (يوضّح `nakhla-sandbox envs` السبب) |
 | 4 | أُلغي (Ctrl+C) |
 
 في `batch` تُعتمد النتيجة الأشد خطورة. الدرجة دليل يراجعه شخص، وليست إثباتًا على أن الملف خبيث.

@@ -4,7 +4,7 @@
 
 <div dir="rtl">
 
-يأتي Blazma Sandbox مع 31 قاعدة مدمجة (`BLZ-*`). ويمكنك إضافة قواعد الكشف الخاصة بك على شكل ملفات JSON
+يأتي Nakhla Sandbox مع 31 قاعدة مدمجة (`BLZ-*`). ويمكنك إضافة قواعد الكشف الخاصة بك على شكل ملفات JSON
 دون كتابة كود أو ترجمته.
 
 ## مكان الحزم
@@ -14,7 +14,7 @@
 </div>
 
 ```
-%LocalAppData%\Blazma\Sandbox\rules\
+%LocalAppData%\Nakhla\Sandbox\rules\
 ```
 
 <div dir="rtl">

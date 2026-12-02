@@ -7,13 +7,13 @@
         WindowDecorations="None"
         Background="{DynamicResource BgBrush}"
         FontFamily="{DynamicResource BodyFont}"
-        Title="Blazma Sandbox"
-        Icon="avares://BlazmaSandbox/Assets/blazma-sandbox.ico">
+        Title="Nakhla Sandbox"
+        Icon="avares://NakhlaSandbox/Assets/nakhla-sandbox.ico">
   <Border BorderBrush="{DynamicResource RuleBrush}" BorderThickness="1">
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
       <c:LogoMark Width="68" Height="68" HorizontalAlignment="Center" />
       <StackPanel HorizontalAlignment="Center" Spacing="2">
-        <TextBlock Text="BLAZMA" FontSize="22" FontWeight="Bold" LetterSpacing="6" HorizontalAlignment="Center" Foreground="{DynamicResource AccentTextBrush}" />
+        <TextBlock Text="NAKHLA" FontSize="22" FontWeight="Bold" LetterSpacing="6" HorizontalAlignment="Center" Foreground="{DynamicResource TextBrush}" />
         <TextBlock Text="SANDBOX" FontSize="11" LetterSpacing="8" HorizontalAlignment="Center" Foreground="{DynamicResource MutedBrush}" />
       </StackPanel>
       <TextBlock x:Name="Status" Text="Initializing security environment…" FontSize="12" HorizontalAlignment="Center"

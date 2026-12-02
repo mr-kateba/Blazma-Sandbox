@@ -289,7 +289,7 @@ public sealed partial class MainViewModel : ViewModelBase
     private void CycleTheme()
     {
         var a = _settings.Current.Appearance;
-        a.Theme = a.Theme switch { ThemeVariant.Dark => ThemeVariant.Midnight, ThemeVariant.Midnight => ThemeVariant.Light, _ => ThemeVariant.Dark };
+        a.Theme = a.Theme == ThemeVariant.Light ? ThemeVariant.Dark : ThemeVariant.Light;
         _settings.Touch();
         Theme.Apply(a);
         ApplyAppearance();

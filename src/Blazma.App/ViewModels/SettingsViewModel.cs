@@ -133,10 +133,10 @@ public sealed partial class SettingsViewModel : PageViewModel
     [RelayCommand] private void ShowOnboarding() => _main.ShowOnboarding();
 
     // Appearance
-    public IReadOnlyList<EnumOption<ThemeVariant>> Themes { get; } = [new(ThemeVariant.Dark, "ThemeDark"), new(ThemeVariant.Midnight, "ThemeMidnight"), new(ThemeVariant.Light, "ThemeLight")];
+    public IReadOnlyList<EnumOption<ThemeVariant>> Themes { get; } = [new(ThemeVariant.Dark, "ThemeDark"), new(ThemeVariant.Light, "ThemeLight")];
     public IReadOnlyList<EnumOption<AccentColor>> Accents { get; } = [new(AccentColor.BlazmaOrange, "AccentOrange"), new(AccentColor.Amber, "AccentAmber"), new(AccentColor.Ember, "AccentEmber")];
     public IReadOnlyList<EnumOption<Core.Settings.Density>> Densities { get; } = [new(Core.Settings.Density.Comfortable, "DensityComfortable"), new(Core.Settings.Density.Compact, "DensityCompact")];
-    public EnumOption<ThemeVariant> Theme { get => Themes.First(t => t.Value == S.Appearance.Theme); set { if (value is null) return; S.Appearance.Theme = value.Value; Appearance(); } }
+    public EnumOption<ThemeVariant> Theme { get => Themes.FirstOrDefault(t => t.Value == S.Appearance.Theme) ?? Themes[0]; set { if (value is null) return; S.Appearance.Theme = value.Value; Appearance(); } }
     public EnumOption<AccentColor> Accent { get => Accents.First(t => t.Value == S.Appearance.Accent); set { if (value is null) return; S.Appearance.Accent = value.Value; Appearance(); } }
     public EnumOption<Core.Settings.Density> Density { get => Densities.First(t => t.Value == S.Appearance.Density); set { if (value is null) return; S.Appearance.Density = value.Value; Appearance(); } }
     public double UiScale { get => S.Appearance.UiScalePercent; set { S.Appearance.UiScalePercent = (int)Math.Round(value / 5) * 5; Appearance(); OnPropertyChanged(nameof(UiScaleText)); } }

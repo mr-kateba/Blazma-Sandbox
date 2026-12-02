@@ -51,7 +51,7 @@ public partial class App : Application
                 _ => Serilog.Events.LogEventLevel.Information,
             })
             // Structured JSON logs. Never sample contents, never secrets.
-            .WriteTo.File(new CompactJsonFormatter(), Path.Combine(paths.Logs, "blazma-.log"), rollingInterval: RollingInterval.Day, retainedFileCountLimit: 14)
+            .WriteTo.File(new CompactJsonFormatter(), Path.Combine(paths.Logs, "nakhla-sandbox-.log"), rollingInterval: RollingInterval.Day, retainedFileCountLimit: 14)
             .CreateLogger();
 
         var services = new ServiceCollection();
@@ -194,7 +194,7 @@ public partial class App : Application
             var now = DateTimeOffset.Now;
             var path = Path.Combine(folder, $"crash-{now:yyyyMMdd-HHmmss-fff}-{Environment.ProcessId}.txt");
             var text = string.Join(Environment.NewLine,
-                $"Blazma Sandbox {typeof(App).Assembly.GetName().Version?.ToString(3)}",
+                $"Nakhla Sandbox {typeof(App).Assembly.GetName().Version?.ToString(3)}",
                 $"Time: {now:O}",
                 $"Source: {source}{(terminating ? " (process terminating)" : string.Empty)}",
                 $"OS: {Environment.OSVersion.VersionString} ({System.Runtime.InteropServices.RuntimeInformation.OSArchitecture})",

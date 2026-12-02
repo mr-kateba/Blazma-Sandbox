@@ -130,7 +130,7 @@ public abstract class HashReputationProvider : IReputationProvider
         catch (Exception)
         {
             // Malformed or hostile data. The exception text is not passed on: it could quote the response.
-            return Failed($"{ServiceName} sent a response Blazma could not read.");
+            return Failed($"{ServiceName} sent a response Nakhla Sandbox could not read.");
         }
     }
 

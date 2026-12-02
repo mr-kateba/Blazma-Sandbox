@@ -42,15 +42,14 @@ public sealed class GeneralSettings
     public bool ConfirmBeforeDelete { get; set; } = true;
     public bool OnboardingCompleted { get; set; }
 
-    /// <summary>Adds "Analyze with Blazma Sandbox" to the Explorer right-click menu (current user only).</summary>
+    /// <summary>Adds "Analyze with Nakhla Sandbox" to the Explorer right-click menu (current user only).</summary>
     public bool ExplorerContextMenu { get; set; }
 }
 
-/// <summary>Theme variants follow the Blazma family: Dark (default), Midnight, Light.</summary>
+/// <summary>Dark (default) or Light. Midnight is from older versions and shows as Dark.</summary>
 public enum ThemeVariant { Dark, Midnight, Light }
 
-/// <summary>Blazma orange is the family identity and the default; the others are personal choices.</summary>
-/// <summary>Accent choices, all taken from the Blazma family palette (the orange and the two ends of the logo gradient).</summary>
+/// <summary>Kept so settings files from older versions still load; the accent is always Nakhla yellow now.</summary>
 public enum AccentColor { BlazmaOrange, Amber, Ember }
 
 public enum Density { Comfortable, Compact }

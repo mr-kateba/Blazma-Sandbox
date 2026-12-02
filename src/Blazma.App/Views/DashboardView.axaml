@@ -9,7 +9,7 @@
       <!-- Header -->
       <Grid ColumnDefinitions="*,Auto">
         <StackPanel Spacing="4">
-          <TextBlock Classes="h1" Text="Blazma Sandbox" FontSize="30" />
+          <TextBlock Classes="h1" Text="Nakhla Sandbox" FontSize="30" />
           <TextBlock Text="{l:T Tagline}" FontSize="15" Foreground="{DynamicResource MutedBrush}" />
         </StackPanel>
         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">

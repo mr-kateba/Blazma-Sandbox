@@ -11,7 +11,7 @@ public sealed class NullAiProvider : IAiProvider
     public bool IsAvailable => false;
 
     public Task<string> AskAsync(AnalysisResult result, string question, string language, CancellationToken cancellationToken) =>
-        throw new NotSupportedException("No AI provider is configured. Ask Blazma answers from the analysis data instead.");
+        throw new NotSupportedException("No AI provider is configured. Ask Nakhla answers from the analysis data instead.");
 }
 
 /// <summary>Reputation from the user's own history only: how often this hash was analyzed here before. Never remote.</summary>

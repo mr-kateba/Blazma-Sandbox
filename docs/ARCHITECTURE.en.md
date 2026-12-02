@@ -1,4 +1,4 @@
-# Blazma Sandbox architecture
+# Nakhla Sandbox architecture
 
 [العربية](ARCHITECTURE.md) · **English**
 
@@ -31,7 +31,7 @@ src/
   Blazma.Agent          in-sandbox ETW agent (win-x64, self-contained)
   Blazma.Storage        SQLite repository, settings store, paths
   Blazma.Reporting      HTML, JSON, indicator CSV, redaction
-  Blazma.Intelligence   Ask Blazma, AI and reputation extension points
+  Blazma.Intelligence   Ask Nakhla Sandbox, AI and reputation extension points
   Blazma.App            Avalonia UI, design system, localization
   Blazma.Cli            "blazma" command line (static, analyze, batch, export)
 tests/                  Analysis, Sandbox, Integration, App
@@ -118,7 +118,7 @@ that process adding a Run key and connecting out triggers `F001`, `F002`, `P001`
 
 ## Storage
 
-SQLite (WAL) in `%LOCALAPPDATA%\Blazma\Sandbox\blazma-sandbox.db`, versioned migrations.
+SQLite (WAL) in `%LOCALAPPDATA%\Nakhla\Sandbox\blazma-sandbox.db (or %LOCALAPPDATA%\Nakhla\Sandbox for installs from before the rename)`, versioned migrations.
 
 | Table | Purpose | Indexes |
 |---|---|---|
@@ -137,12 +137,12 @@ with defaults.
 
 ## UI
 
-Avalonia 12 (the same framework as Blazma Crosshair), MVVM with CommunityToolkit.Mvvm, DI with
+Avalonia 12 , MVVM with CommunityToolkit.Mvvm, DI with
 Microsoft.Extensions.DependencyInjection, structured logs with Serilog (compact JSON, no sample
 contents).
 
-- **Design system** (`Styles/Tokens.axaml`, `Styles/Controls.axaml`): Blazma family tokens (graphite
-  surfaces, Blazma orange `#FF6D00`, hexagon logo), typography classes, cards, keys (buttons),
+- **Design system** (`Styles/Tokens.axaml`, `Styles/Controls.axaml`): Nakhla family tokens (ink
+  surfaces, Nakhla yellow `#F5C518` with ink text, square logo), typography classes, cards, keys (buttons),
   chips, badges, tabs; `RiskBadge`, `ScoreRing`, `LogoMark` controls. Orange is identity only; risk
   uses amber/red/green **with shapes and words**, never colour alone.
 - **ThemeService** swaps token brushes for Dark / Midnight / Light, derives the accent ramp, density
@@ -165,7 +165,7 @@ packs. A plugin system is deliberately not built until the core has been validat
 
 | Decision | Why |
 |---|---|
-| Avalonia over WinUI 3 / WPF | Full control of the look (Blazma identity), real RTL, headless testing and screenshots in CI, single-file deployment, and Blazma Crosshair already uses it. |
+| Avalonia over WinUI 3 / WPF | Full control of the look (Nakhla Sandbox identity), real RTL, headless testing and screenshots in CI, single-file deployment, and Nakhla Sandbox Crosshair already uses it. |
 | Windows Sandbox as the first provider | Built into Windows, hypervisor-isolated, disposable, no images to manage. |
 | File-based channel instead of networking | Keeps the sandbox network-free. `out/` is the only writable path and is parsed as hostile. |
 | HMAC-signed output, key removed before the sample runs | A sample that wants to forge monitoring data must first extract the key from the agent's memory. |

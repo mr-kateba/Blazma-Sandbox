@@ -19,7 +19,7 @@ namespace Blazma.Reporting.Interop;
 /// findings graded Suspicious or higher become detection patterns.
 /// </summary>
 /// <remarks>
-/// Objects: <c>identity</c> (Blazma Sandbox), <c>malware-analysis</c>, a <c>note</c> with the
+/// Objects: <c>identity</c> (Nakhla Sandbox), <c>malware-analysis</c>, a <c>note</c> with the
 /// verdict and disclaimer, the sample <c>file</c>, observed <c>domain-name</c>/<c>ipv4-addr</c>/
 /// <c>ipv6-addr</c>/<c>url</c>, <c>indicator</c>s, <c>attack-pattern</c>s and <c>relationship</c>s.
 /// Every ID is derived from content (observables per STIX 2.1 section 2.9), so the same
@@ -37,7 +37,7 @@ public sealed class StixExporter : IReportExporter
     public string Format => "STIX 2.1";
     public string FileExtension => ".stix.json";
 
-    public static string IdentityId { get; } = "identity--" + DeterministicId.For("identity", "Blazma Sandbox");
+    public static string IdentityId { get; } = "identity--" + DeterministicId.For("identity", "Blazma Sandbox") /* stable across the rename */;
 
     public async Task ExportAsync(AnalysisResult result, Stream destination, ExportOptions options, CancellationToken cancellationToken)
     {
@@ -93,7 +93,7 @@ public sealed class StixExporter : IReportExporter
 
         var ar = options.Language.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
         var note = Sdo("note", "note--" + DeterministicId.For("note", a.AnalysisId.ToString(), options.Language), started, ended);
-        note["abstract"] = ar ? "حكم Blazma Sandbox" : "Blazma Sandbox verdict";
+        note["abstract"] = ar ? "حكم Nakhla Sandbox" : "Nakhla Sandbox verdict";
         note["content"] = InteropData.VerdictSentence(a, options.Language);
         if (ar) note["lang"] = "ar";
         note["object_refs"] = Array([analysisId, (string)sample["id"]!]);
@@ -106,7 +106,7 @@ public sealed class StixExporter : IReportExporter
         {
             var rules = a.Findings.Where(f => f.AttackTechniques.Any(x => AttackReference.Resolve(x).Id == t.Id)).Select(f => f.RuleId).Distinct().Order(StringComparer.Ordinal);
             relationships.Add(Relationship("related-to", analysisId, PatternId(t), started, ended,
-                $"Behavior matching this technique was observed in this analysis (Blazma rules: {string.Join(", ", rules)})."));
+                $"Behavior matching this technique was observed in this analysis (Nakhla Sandbox rules: {string.Join(", ", rules)})."));
         }
 
         // Indicators: only what findings graded Suspicious or higher, and only with a valid pattern.
@@ -118,7 +118,7 @@ public sealed class StixExporter : IReportExporter
             var id = "indicator--" + DeterministicId.For("indicator", a.AnalysisId.ToString(), i.Type.ToString(), value);
             var o = Sdo("indicator", id, started, ended);
             o["name"] = $"{TypeLabel(i.Type)}: {value}";
-            o["description"] = $"Observed during a Blazma Sandbox analysis of SHA-256 {a.Sample.Sha256}. Status {i.Status} (source: {i.Source}): raised by findings that cite this activity, not by reputation. Review before blocking.";
+            o["description"] = $"Observed during a Nakhla Sandbox analysis of SHA-256 {a.Sample.Sha256}. Status {i.Status} (source: {i.Source}): raised by findings that cite this activity, not by reputation. Review before blocking.";
             o["indicator_types"] = new JsonArray("anomalous-activity");
             o["pattern"] = pattern;
             o["pattern_type"] = "stix";
@@ -212,7 +212,7 @@ public sealed class StixExporter : IReportExporter
         ["id"] = IdentityId,
         ["created"] = IdentityCreated,
         ["modified"] = IdentityCreated,
-        ["name"] = "Blazma Sandbox",
+        ["name"] = "Nakhla Sandbox",
         ["description"] = "Local, offline malware-analysis sandbox. Objects it creates describe observed behavior and rule conclusions, not attribution.",
         ["identity_class"] = "system",
     };

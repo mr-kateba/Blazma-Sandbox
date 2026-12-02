@@ -4,7 +4,7 @@
 
 <div dir="rtl">
 
-شكرًا على مساعدتك. هذه القواعد تحافظ على أمان Blazma Sandbox وصدقه.
+شكرًا على مساعدتك. هذه القواعد تحافظ على أمان Nakhla Sandbox وصدقه.
 
 ## القواعد الأساسية
 
@@ -20,7 +20,6 @@
 
 - .NET SDK 10.0.100 أو أحدث (راجع `global.json`)
 - Windows 10/11 Pro أو Enterprise مع تفعيل *Windows Sandbox* لاختبار التحليلات الحقيقية.
-  كل ما عدا ذلك، بما فيه الوضع التجريبي وكل الاختبارات، يعمل أيضًا على Linux وmacOS.
 
 <div dir="ltr">
 
@@ -53,7 +52,7 @@ dotnet run --project tools/Blazma.Screenshots -- out en        # or: out ar · o
 | الشيفرة التي تعمل *داخل* البيئة المعزولة | `src/Blazma.Agent` |
 | قاعدة البيانات | `src/Blazma.Storage` |
 | التصدير | `src/Blazma.Reporting` |
-| Ask Blazma، والسمعة | `src/Blazma.Intelligence` |
+| Ask Nakhla Sandbox، والسمعة | `src/Blazma.Intelligence` |
 | الواجهة | `src/Blazma.App` |
 
 راجع [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

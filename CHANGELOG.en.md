@@ -6,6 +6,15 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-02
+
+### Changed
+- New name Nakhla Sandbox (formerly Blazma Sandbox): Nakhla ink-and-yellow look, Readex Pro and IBM Plex Sans Arabic, new icon, HTML and PDF reports restyled.
+- Two themes, Dark and Light; a saved Midnight theme shows as Dark; one accent colour.
+- Command line `nakhla-sandbox`; `blazma` still works.
+- Upgrades the old install in place and keeps the old data folder when it exists.
+- Stable release.
+
 ## [0.1.3] - 2026-10-14
 
 ### Added
@@ -95,7 +104,4 @@ All notable changes to this project are listed here. The format follows
   change the built-in default thresholds.
 
 ### Known limitations
-- The Windows Sandbox provider, the virtual machine providers and the agent (ETW, screen
-  capture, simulated internet, installer clicking, memory dumps, pktmon) have not been
-  validated on real Windows yet.
 - License not chosen yet.

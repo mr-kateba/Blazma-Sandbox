@@ -2,7 +2,7 @@
 
 [العربية](RULE-PACKS.md) · **English**
 
-Blazma Sandbox ships 31 built-in rules (`BLZ-*`). You can add your own detections as JSON
+Nakhla Sandbox ships 31 built-in rules (`BLZ-*`). You can add your own detections as JSON
 files without writing or compiling code.
 
 ## Where packs live
@@ -10,7 +10,7 @@ files without writing or compiling code.
 Put `*.json` files in:
 
 ```
-%LocalAppData%\Blazma\Sandbox\rules\
+%LocalAppData%\Nakhla\Sandbox\rules\
 ```
 
 **Intelligence → Rules → Open rules folder** opens it. Packs are loaded again every time an analysis

@@ -54,7 +54,7 @@ public sealed class CliRunTests : IDisposable
     {
         var (code, output, _) = await Run("help");
         Assert.Equal(ExitCodes.Ok, code);
-        Assert.Contains("blazma analyze", output);
+        Assert.Contains("nakhla-sandbox analyze", output);
         Assert.Contains("30 critical", output);
     }
 

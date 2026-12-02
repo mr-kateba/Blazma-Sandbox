@@ -251,7 +251,7 @@ public sealed class LocalAiProvider : IAiProvider
     }
 
     private static AiProviderException Unreadable() =>
-        new(new LocalizedText("The AI server sent an answer Blazma could not read.", "أرسل خادم الذكاء الاصطناعي ردًا تعذّرت قراءته."));
+        new(new LocalizedText("The AI server sent an answer Nakhla Sandbox could not read.", "أرسل خادم الذكاء الاصطناعي ردًا تعذّرت قراءته."));
 
     /// <summary>Drops reasoning blocks some local models emit, strips control characters and caps the length.</summary>
     internal static string CleanAnswer(string content)

@@ -3,15 +3,17 @@ using Microsoft.Win32;
 namespace Blazma.App.Services;
 
 /// <summary>
-/// The "Analyze with Blazma Sandbox" entry in the Explorer right-click menu. Written under
+/// The "Analyze with Nakhla Sandbox" entry in the Explorer right-click menu. Written under
 /// HKEY_CURRENT_USER only, so it needs no administrator rights and affects only this user.
-/// Choosing it starts Blazma with the file prepared on the New Analysis screen; nothing runs
+/// Choosing it starts Nakhla Sandbox with the file prepared on the New Analysis screen; nothing runs
 /// until the user presses Start.
 /// </summary>
 public static class ShellIntegration
 {
     public const string AnalyzeFlag = "--analyze";
-    private const string KeyPath = @"Software\Classes\*\shell\BlazmaSandbox";
+    private const string KeyPath = @"Software\Classes\*\shell\NakhlaSandbox";
+    /// <summary>The entry written before the rename; removed whenever the menu is applied.</summary>
+    internal const string LegacyKeyPath = @"Software\Classes\*\shell\BlazmaSandbox";
 
     /// <summary>The command Explorer runs, with the file path quoted.</summary>
     public static string Command(string exePath) => $"\"{exePath}\" {AnalyzeFlag} \"%1\"";
@@ -32,6 +34,7 @@ public static class ShellIntegration
         if (!OperatingSystem.IsWindows()) return false;
         try
         {
+            Registry.CurrentUser.DeleteSubKeyTree(LegacyKeyPath, throwOnMissingSubKey: false);
             if (!enabled)
             {
                 Registry.CurrentUser.DeleteSubKeyTree(KeyPath, throwOnMissingSubKey: false);

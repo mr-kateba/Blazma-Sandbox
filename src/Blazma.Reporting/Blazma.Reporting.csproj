@@ -13,7 +13,7 @@
     <PackageReference Include="QuestPDF" />
   </ItemGroup>
   <ItemGroup>
-    <!-- The Blazma family fonts, embedded so PDF reports look the same on every computer (SIL OFL). -->
+    <!-- The Nakhla fonts, embedded so PDF reports look the same on every computer (SIL OFL). -->
     <EmbeddedResource Include="..\..\assets\fonts\*.ttf" LogicalName="Blazma.Reporting.Fonts.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

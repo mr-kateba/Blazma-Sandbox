@@ -366,9 +366,16 @@ public sealed class WindowsSandboxTests : IDisposable
 
         File.WriteAllText(Path.Combine(_bed.Root.FullName, "secret.txt"), "host secret");
         File.Delete(Path.Combine(folder, AgentDiagnostics.LogFile));
-        File.CreateSymbolicLink(Path.Combine(folder, AgentDiagnostics.LogFile), Path.Combine(_bed.Root.FullName, "secret.txt"));
-        Assert.Null(AgentDiagnostics.Read(folder, AgentDiagnostics.LogFile));
-        Assert.Null(AgentDiagnostics.Tail(folder));
+        // Creating a symbolic link needs Developer Mode or administrator rights on Windows;
+        // without them the link check is skipped (CI runners have the privilege).
+        var linked = true;
+        try { File.CreateSymbolicLink(Path.Combine(folder, AgentDiagnostics.LogFile), Path.Combine(_bed.Root.FullName, "secret.txt")); }
+        catch (IOException) { linked = false; }
+        if (linked)
+        {
+            Assert.Null(AgentDiagnostics.Read(folder, AgentDiagnostics.LogFile));
+            Assert.Null(AgentDiagnostics.Tail(folder));
+        }
 
         Assert.Equal("a\tb\nc\nd\u200Fe", AgentDiagnostics.Clean("a\tb\r\nc\rd\u0007\u202E\u2066\u200Fe"));
     }

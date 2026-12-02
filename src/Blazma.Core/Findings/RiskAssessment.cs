@@ -34,8 +34,8 @@ public sealed record RiskAssessment(int Score, Verdict Verdict, IReadOnlyList<Sc
     public static RiskAssessment Empty { get; } = new(0, Verdict.LowRisk, []);
 
     public const string Disclaimer =
-        "Blazma evaluates observed behavior. A high score does not by itself prove that a file is malicious.";
+        "Nakhla Sandbox evaluates observed behavior. A high score does not by itself prove that a file is malicious.";
 
     public const string DisclaimerAr =
-        "يقيّم Blazma السلوك الذي تمت ملاحظته. النتيجة المرتفعة وحدها لا تثبت أن الملف خبيث.";
+        "يقيّم Nakhla Sandbox السلوك الذي تمت ملاحظته. النتيجة المرتفعة وحدها لا تثبت أن الملف خبيث.";
 }

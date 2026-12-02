@@ -1,9 +1,10 @@
 name: Release
 
-# Builds Blazma on Windows and publishes a GitHub Release with the installer, a portable ZIP and
+# Builds Nakhla Sandbox on Windows and publishes a GitHub Release with the installer, a portable ZIP and
 # their SHA-256 checksums. Start it by pushing a tag such as v0.1.0, or from the Actions tab
 # ("Run workflow", version 0.1.0); the second way creates the tag on the commit it runs on.
-# Notes come from docs/releases/v<version>.md.
+# Notes come from docs/releases/v<version>.md. Versions with a suffix (0.3.0-beta.1) are marked as
+# pre-releases; plain versions (0.2.0) are normal releases, so "latest" points at them.
 on:
   push:
     tags: ["v*"]
@@ -31,11 +32,11 @@ jobs:
         shell: pwsh
         run: |
           $version = "${{ inputs.version || github.ref_name }}".TrimStart("v")
-          $setup = "publish/BlazmaSandbox-$version-setup.exe"
+          $setup = "publish/NakhlaSandbox-$version-setup.exe"
           if (-not (Test-Path $setup)) { throw "The installer $setup was not built (does Directory.Build.props say $version?)" }
           New-Item -ItemType Directory -Force release | Out-Null
           Copy-Item $setup release/
-          Compress-Archive -Path publish/BlazmaSandbox/* -DestinationPath "release/BlazmaSandbox-$version-win-x64-portable.zip"
+          Compress-Archive -Path publish/NakhlaSandbox/* -DestinationPath "release/NakhlaSandbox-$version-win-x64-portable.zip"
           Get-ChildItem release | ForEach-Object {
             "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
           } | Set-Content -Encoding ascii release/SHA256SUMS.txt
@@ -48,6 +49,6 @@ jobs:
           $tag = "v" + "${{ inputs.version || github.ref_name }}".TrimStart("v")
           $notes = "docs/releases/$tag.md"
           if (-not (Test-Path $notes)) { throw "Missing release notes: $notes" }
-          $flags = @("--title", "Blazma Sandbox $tag", "--notes-file", $notes, "--target", "${{ github.sha }}")
-          if ($tag -match "-|^v0\.") { $flags += "--prerelease" }
+          $flags = @("--title", "Nakhla Sandbox $tag", "--notes-file", $notes, "--target", "${{ github.sha }}")
+          if ($tag -match "-") { $flags += "--prerelease" } else { $flags += "--latest" }
           gh release create $tag (Get-ChildItem release).FullName @flags

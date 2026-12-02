@@ -24,18 +24,18 @@ using Blazma.Storage.Secrets;
 namespace Blazma.Cli;
 
 /// <summary>
-/// The "blazma" command line. Output goes to the given writers so the commands can be tested;
+/// The "nakhla-sandbox" command line ("blazma" still works as an alias). Output goes to the given writers so the commands can be tested;
 /// results are saved to the same history as the desktop app.
 /// </summary>
 public sealed class CliApp(TextWriter stdout, TextWriter stderr)
 {
     /// <summary>Static analysis; replaced in tests (the default starts an isolated helper process).</summary>
     internal Func<string, StaticWorkerOptions, CancellationToken, Task<StaticReport>> AnalyzeStatic { get; init; } =
-        (path, options, ct) => StaticWorker.AnalyzeAsync(path, options, BlazmaJson.Options, "blazma.dll", ct);
+        (path, options, ct) => StaticWorker.AnalyzeAsync(path, options, BlazmaJson.Options, "nakhla-sandbox.dll", ct);
 
     /// <summary>Archive extraction; replaced in tests (the default uses the isolated helper process).</summary>
     internal Func<string, string, string?, string, CancellationToken, Task<string>> ExtractEntry { get; init; } =
-        (archive, entry, password, folder, ct) => StaticWorker.ExtractAsync(archive, entry, password, folder, "blazma.dll", ct);
+        (archive, entry, password, folder, ct) => StaticWorker.ExtractAsync(archive, entry, password, folder, "nakhla-sandbox.dll", ct);
 
     /// <summary>Hook for tests to replace the analysis environment.</summary>
     internal Func<string?, BlazmaSettings, BlazmaPaths, ISandboxProvider>? ProviderFactory { get; init; }
@@ -69,7 +69,7 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
         if (command is null)
         {
             await stderr.WriteLineAsync(_ar ? CommandLine.Arabic(error) : error);
-            await stderr.WriteLineAsync(L("Run \"blazma help\" for usage.", "اكتب \"blazma help\" لعرض طريقة الاستخدام."));
+            await stderr.WriteLineAsync(L("Run \"nakhla-sandbox help\" for usage.", "اكتب \"nakhla-sandbox help\" لعرض طريقة الاستخدام."));
             return ExitCodes.Usage;
         }
         if (command.Flag("help")) return await HelpAsync();
@@ -103,21 +103,21 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
     // ---- help ------------------------------------------------------------------------------
 
     internal const string HelpTextAr = """
-        Blazma Sandbox - تحليل سلوك ملفات Windows داخل بيئة معزولة.
+        Nakhla Sandbox - تحليل سلوك ملفات Windows داخل بيئة معزولة.
 
         طريقة الاستخدام:
-          blazma static  <file> [--json] [--password <p>]
+          nakhla-sandbox static  <file> [--json] [--password <p>]
               البصمات والنوع وتفاصيل PE وimphash والقدرات ومطابقات YARA والملفات داخل
               الملف المضغوط. لا يشغّل الملف أبدًا.
-          blazma analyze <file> [options]
+          nakhla-sandbox analyze <file> [options]
               يشغّل الملف داخل بيئة التحليل ويعرض الحكم.
-          blazma batch   <folder> [options] [--recursive] [--summary results.csv]
+          nakhla-sandbox batch   <folder> [options] [--recursive] [--summary results.csv]
               يحلل كل ملفات المجلد واحدًا بعد الآخر.
-          blazma list    [--limit 20] [--json]
+          nakhla-sandbox list    [--limit 20] [--json]
               آخر التحليلات من السجل (نفس سجل البرنامج).
-          blazma export  <analysis-id> --format html|pdf|json|stix|misp|sigma|yara --out <path>
+          nakhla-sandbox export  <analysis-id> --format html|pdf|json|stix|misp|sigma|yara --out <path>
               يصدّر تحليلًا محفوظًا بصيغة أخرى. يكفي جزء من رقم التحليل.
-          blazma envs    [--json]
+          nakhla-sandbox envs    [--json]
               بيئات التحليل الجاهزة على هذا الجهاز.
 
         خيارات التحليل:
@@ -143,21 +143,21 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
         """;
 
     internal const string HelpText = """
-        Blazma Sandbox - behavior analysis of Windows files in an isolated environment.
+        Nakhla Sandbox - behavior analysis of Windows files in an isolated environment.
 
         Usage:
-          blazma static  <file> [--json] [--password <p>]
+          nakhla-sandbox static  <file> [--json] [--password <p>]
               Hashes, type, PE details, imphash, capabilities, YARA matches and the files
               inside an archive. Never runs the file.
-          blazma analyze <file> [options]
+          nakhla-sandbox analyze <file> [options]
               Runs the file in the analysis environment and prints the verdict.
-          blazma batch   <folder> [options] [--recursive] [--summary results.csv]
+          nakhla-sandbox batch   <folder> [options] [--recursive] [--summary results.csv]
               Analyzes every file in a folder, one after another.
-          blazma list    [--limit 20] [--json]
+          nakhla-sandbox list    [--limit 20] [--json]
               Recent analyses from the history (shared with the desktop app).
-          blazma export  <analysis-id> --format html|pdf|json|stix|misp|sigma|yara --out <path>
+          nakhla-sandbox export  <analysis-id> --format html|pdf|json|stix|misp|sigma|yara --out <path>
               Writes a saved analysis in another format. The id can be shortened.
-          blazma envs    [--json]
+          nakhla-sandbox envs    [--json]
               Which analysis environments are ready on this computer.
 
         Analysis options:
@@ -192,14 +192,14 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
     {
         var version = typeof(CliApp).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0";
         var plus = version.IndexOf('+');
-        await stdout.WriteLineAsync("Blazma Sandbox " + (plus > 0 ? version[..plus] : version));
+        await stdout.WriteLineAsync("Nakhla Sandbox " + (plus > 0 ? version[..plus] : version));
         return ExitCodes.Ok;
     }
 
     private async Task<int> UsageErrorAsync(string message)
     {
         await stderr.WriteLineAsync(message);
-        await stderr.WriteLineAsync(L("Run \"blazma help\" for usage.", "اكتب \"blazma help\" لعرض طريقة الاستخدام."));
+        await stderr.WriteLineAsync(L("Run \"nakhla-sandbox help\" for usage.", "اكتب \"nakhla-sandbox help\" لعرض طريقة الاستخدام."));
         return ExitCodes.Usage;
     }
 
@@ -212,7 +212,7 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
 
     private static async Task<Context> OpenAsync(CommandLine command, CancellationToken ct)
     {
-        var root = command.Option("data") ?? Environment.GetEnvironmentVariable("BLAZMA_DATA");
+        var root = command.Option("data") ?? Environment.GetEnvironmentVariable("NAKHLA_DATA") ?? Environment.GetEnvironmentVariable("BLAZMA_DATA");
         var paths = new BlazmaPaths(string.IsNullOrWhiteSpace(root) ? null : Path.GetFullPath(root));
         paths.EnsureCreated();
         using var store = new SettingsStore(paths);
@@ -360,7 +360,7 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
             var match = archive.Archive?.Entries.FirstOrDefault(e => e.Path == entry);
             if (match is null) return await UsageErrorAsync(archive.Archive is null
                 ? L("The archive could not be opened; give the right --password.", "تعذّر فتح الملف المضغوط؛ اكتب كلمة المرور الصحيحة بالخيار --password.")
-                : L($"The archive has no file \"{entry}\". Run \"blazma static\" to list it.", $"لا يوجد ملف باسم \"{entry}\" داخل الملف المضغوط. اكتب \"blazma static\" لعرض محتواه."));
+                : L($"The archive has no file \"{entry}\". Run \"nakhla-sandbox static\" to list it.", $"لا يوجد ملف باسم \"{entry}\" داخل الملف المضغوط. اكتب \"nakhla-sandbox static\" لعرض محتواه."));
             var folder = Path.Combine(c.Paths.Work, "extracted", Guid.NewGuid().ToString("N"));
             origin = new ArchiveOrigin(archive.Sample.FileName, archive.Sample.Sha256, entry);
             path = await ExtractWithPasswordsAsync(path, entry, archive.Archive!.Encrypted || match.Encrypted ? PasswordCandidates(c, command.Option("password")) : [null], folder, ct);
@@ -383,7 +383,7 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
         await using var c = await OpenAsync(command, ct);
         var (plan, exit) = await PlanAsync(command, c);
         if (plan is null) return exit;
-        if (plan.ReportPath is not null) return await UsageErrorAsync(L("--report is for one file; use \"blazma export\" after a batch.", "الخيار --report لملف واحد؛ استخدم \"blazma export\" بعد التحليل الجماعي."));
+        if (plan.ReportPath is not null) return await UsageErrorAsync(L("--report is for one file; use \"nakhla-sandbox export\" after a batch.", "الخيار --report لملف واحد؛ استخدم \"nakhla-sandbox export\" بعد التحليل الجماعي."));
 
         var files = Directory.EnumerateFiles(folder, "*", command.Flag("recursive") ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly)
             .Order(StringComparer.OrdinalIgnoreCase)
@@ -498,7 +498,7 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
         if (!report.Sample.IsExecutableKind)
         {
             await stderr.WriteLineAsync(report.Sample.Kind == FileKind.Archive
-                ? L("This is an archive: choose the file to run with --entry (see \"blazma static\").", "هذا ملف مضغوط: اختر الملف المراد تشغيله بالخيار --entry (انظر \"blazma static\").")
+                ? L("This is an archive: choose the file to run with --entry (see \"nakhla-sandbox static\").", "هذا ملف مضغوط: اختر الملف المراد تشغيله بالخيار --entry (انظر \"nakhla-sandbox static\").")
                 : L($"{report.Sample.FileName}: this kind of file ({report.Sample.Kind}) cannot be run in the sandbox.", $"{report.Sample.FileName}: هذا النوع من الملفات ({report.Sample.Kind}) لا يمكن تشغيله في البيئة المعزولة."));
             return null;
         }
@@ -669,8 +669,8 @@ public sealed class CliApp(TextWriter stdout, TextWriter stderr)
         }
         var network = r.Indicators.Count;
         if (network > 0) sb.AppendLine().AppendLine(L(ar,
-            $"Indicators: {network} (use \"blazma export {r.AnalysisId.ToString("N")[..8]} --format stix\")",
-            $"المؤشرات: {network} (للتصدير: \"blazma export {r.AnalysisId.ToString("N")[..8]} --format stix\")"));
+            $"Indicators: {network} (use \"nakhla-sandbox export {r.AnalysisId.ToString("N")[..8]} --format stix\")",
+            $"المؤشرات: {network} (للتصدير: \"nakhla-sandbox export {r.AnalysisId.ToString("N")[..8]} --format stix\")"));
         sb.AppendLine().Append(language == "ar" ? RiskAssessment.DisclaimerAr : RiskAssessment.Disclaimer);
         return sb.ToString();
     }

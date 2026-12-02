@@ -1,23 +1,28 @@
-﻿; Blazma Sandbox installer (Inno Setup 6).
-; Built by scripts/publish.ps1 after the app is published to publish\BlazmaSandbox:
-;   iscc /DAppVersion=0.1.0 /DSourceDir=..\publish\BlazmaSandbox /DOutputDir=..\publish installer\BlazmaSandbox.iss
+﻿; Nakhla Sandbox installer (Inno Setup 6). Formerly Blazma Sandbox.
+; Built by scripts/publish.ps1 after the app is published to publish\NakhlaSandbox:
+;   iscc /DAppVersion=0.2.0 /DSourceDir=..\publish\NakhlaSandbox /DOutputDir=..\publish installer\BlazmaSandbox.iss
 ;
 ; Installs for the current user only (no administrator rights), the same least-privilege
-; model as the app itself. Analyses and settings in %LocalAppData%\Blazma\Sandbox are kept
-; on uninstall so a reinstall or update does not lose the history.
+; model as the app itself. Analyses, settings and saved keys (%LocalAppData%\Nakhla\Sandbox,
+; or %LocalAppData%\Blazma\Sandbox for installs from before the rename) are kept on
+; uninstall so a reinstall or update does not lose the history.
+;
+; The AppId below is the one Blazma Sandbox used: keep it, so this version upgrades the old
+; install in place (same folder, same entry in Installed apps) instead of adding a second copy.
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 #ifndef SourceDir
-  #define SourceDir "..\publish\BlazmaSandbox"
+  #define SourceDir "..\publish\NakhlaSandbox"
 #endif
 #ifndef OutputDir
   #define OutputDir "..\publish"
 #endif
 
-#define AppName "Blazma Sandbox"
-#define AppExe "BlazmaSandbox.exe"
+#define AppName "Nakhla Sandbox"
+#define OldAppName "Blazma Sandbox"
+#define AppExe "NakhlaSandbox.exe"
 #define Developer "mr-kateba"
 
 [Setup]
@@ -38,10 +43,10 @@ DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 UninstallDisplayIcon={app}\{#AppExe}
-UninstallDisplayName={#AppName}
-SetupIconFile=..\assets\blazma-sandbox.ico
+UninstallDisplayName={#AppName} {#AppVersion}
+SetupIconFile=..\assets\nakhla-sandbox.ico
 OutputDir={#OutputDir}
-OutputBaseFilename=BlazmaSandbox-{#AppVersion}-setup
+OutputBaseFilename=NakhlaSandbox-{#AppVersion}-setup
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
@@ -60,14 +65,14 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 [CustomMessages]
 ar.DesktopIcon=إنشاء اختصار على سطح المكتب
 en.DesktopIcon=Create a desktop shortcut
-ar.ExplorerMenu=إضافة «تحليل باستخدام Blazma Sandbox» إلى قائمة الزر الأيمن في المستكشف
-en.ExplorerMenu=Add "Analyze with Blazma Sandbox" to the Explorer right-click menu
-ar.CliPath=إضافة الأمر blazma إلى سطر الأوامر (PATH)
-en.CliPath=Add the blazma command to the command line (PATH)
-ar.ExplorerMenuText=تحليل باستخدام Blazma Sandbox
-en.ExplorerMenuText=Analyze with Blazma Sandbox
-ar.Launch=تشغيل Blazma Sandbox
-en.Launch=Start Blazma Sandbox
+ar.ExplorerMenu=إضافة «تحليل باستخدام Nakhla Sandbox» إلى قائمة الزر الأيمن في المستكشف
+en.ExplorerMenu=Add "Analyze with Nakhla Sandbox" to the Explorer right-click menu
+ar.CliPath=إضافة الأمر nakhla-sandbox (والاسم القديم blazma) إلى سطر الأوامر (PATH)
+en.CliPath=Add the nakhla-sandbox command (and the old name blazma) to the command line (PATH)
+ar.ExplorerMenuText=تحليل باستخدام Nakhla Sandbox
+en.ExplorerMenuText=Analyze with Nakhla Sandbox
+ar.Launch=تشغيل Nakhla Sandbox
+en.Launch=Start Nakhla Sandbox
 ar.Extras=خيارات إضافية:
 en.Extras=Additional options:
 
@@ -75,6 +80,13 @@ en.Extras=Additional options:
 Name: "desktopicon"; Description: "{cm:DesktopIcon}"; GroupDescription: "{cm:Extras}"
 Name: "explorermenu"; Description: "{cm:ExplorerMenu}"; GroupDescription: "{cm:Extras}"
 Name: "clipath"; Description: "{cm:CliPath}"; GroupDescription: "{cm:Extras}"; Flags: unchecked
+
+[InstallDelete]
+; Leftovers of Blazma Sandbox when upgrading in place: the old program names and shortcuts.
+Type: files; Name: "{app}\BlazmaSandbox.exe"
+Type: files; Name: "{app}\blazma.exe"
+Type: files; Name: "{autoprograms}\{#OldAppName}.lnk"
+Type: files; Name: "{autodesktop}\{#OldAppName}.lnk"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -84,10 +96,13 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "{#AppN
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
+; The old Explorer entry (shell\BlazmaSandbox) is always removed; the app also removes it.
+Root: HKCU; Subkey: "Software\Classes\*\shell\BlazmaSandbox"; Flags: deletekey dontcreatekey
 ; The same entry the app writes from Settings → General; removed on uninstall either way.
-Root: HKCU; Subkey: "Software\Classes\*\shell\BlazmaSandbox"; ValueType: string; ValueName: ""; ValueData: "{cm:ExplorerMenuText}"; Tasks: explorermenu; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\*\shell\BlazmaSandbox"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#AppExe}"",0"; Tasks: explorermenu
-Root: HKCU; Subkey: "Software\Classes\*\shell\BlazmaSandbox\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" --analyze ""%1"""; Tasks: explorermenu
+Root: HKCU; Subkey: "Software\Classes\*\shell\NakhlaSandbox"; ValueType: string; ValueName: ""; ValueData: "{cm:ExplorerMenuText}"; Tasks: explorermenu; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\*\shell\NakhlaSandbox"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#AppExe}"",0"; Tasks: explorermenu
+Root: HKCU; Subkey: "Software\Classes\*\shell\NakhlaSandbox\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" --analyze ""%1"""; Tasks: explorermenu
+Root: HKCU; Subkey: "Software\Classes\*\shell\NakhlaSandbox"; Flags: uninsdeletekey dontcreatekey
 Root: HKCU; Subkey: "Software\Classes\*\shell\BlazmaSandbox"; Flags: uninsdeletekey dontcreatekey
 
 [Run]

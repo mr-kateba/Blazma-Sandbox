@@ -1,14 +1,24 @@
 namespace Blazma.Storage;
 
 /// <summary>
-/// Where Blazma keeps its data. Everything stays under one per-user folder; nothing is
+/// Where Nakhla Sandbox keeps its data. Everything stays under one per-user folder; nothing is
 /// written next to the executable and nothing is uploaded.
 /// </summary>
 public sealed class BlazmaPaths
 {
     public BlazmaPaths(string? root = null)
     {
-        Root = root ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create), "Blazma", "Sandbox");
+        Root = root ?? DefaultRoot(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create));
+    }
+
+    /// <summary>
+    /// %LocalAppData%\Nakhla\Sandbox for new installs. Installs from before the rename keep
+    /// using %LocalAppData%\Blazma\Sandbox (history, settings, saved keys), so nothing is moved.
+    /// </summary>
+    public static string DefaultRoot(string localAppData)
+    {
+        var legacy = Path.Combine(localAppData, "Blazma", "Sandbox");
+        return Directory.Exists(legacy) ? legacy : Path.Combine(localAppData, "Nakhla", "Sandbox");
     }
 
     public string Root { get; }

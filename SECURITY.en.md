@@ -4,7 +4,7 @@
 
 ## Intended use
 
-Blazma Sandbox is for defensive analysis, incident response, education and **authorized**
+Nakhla Sandbox is for defensive analysis, incident response, education and **authorized**
 security research. Do not use it to analyze files you are not allowed to handle.
 
 ## Security model
@@ -51,15 +51,12 @@ security research. Do not use it to analyze files you are not allowed to handle.
 
 ## Known limitations (read these)
 
-- **Validation on real Windows is pending.** The Windows Sandbox provider and the ETW agent compile
-  and are covered by protocol tests, but they have not yet been exercised end to end on a real
-  Windows machine. Treat real-sample results as preliminary until that is done.
 - **The agent runs inside the sandbox with the sample.** A sample running with the same privileges
-  can try to stop or blind the agent. Blazma detects lost heartbeats and tampered output and says
+  can try to stop or blind the agent. Nakhla Sandbox detects lost heartbeats and tampered output and says
   so in the report ("Monitoring was interrupted"), but cannot prevent it.
 - **Evasion.** Some programs detect virtual machines or wait longer than the analysis and behave
   differently. A quiet report is not proof of safety.
-- **Windows Sandbox escapes** are outside Blazma's control; keep Windows updated.
+- **Windows Sandbox escapes** are outside Nakhla Sandbox's control; keep Windows updated.
 - **Virtual machine providers (VirtualBox, Hyper-V)** are only as isolated as the VM you prepared,
   the guest `in` folder is writable by an elevated sample, and the providers have not yet been
   validated on real hypervisors. The VM must have no connected network adapter unless an analysis

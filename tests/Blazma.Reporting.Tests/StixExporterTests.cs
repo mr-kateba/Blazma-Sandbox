@@ -69,7 +69,7 @@ public partial class StixExporterTests
             switch (type)
             {
                 case "identity":
-                    Assert.Equal("Blazma Sandbox", o.GetProperty("name").GetString());
+                    Assert.Equal("Nakhla Sandbox", o.GetProperty("name").GetString());
                     break;
                 case "malware-analysis":
                     Assert.Equal("blazma-sandbox", o.GetProperty("product").GetString());

@@ -9,12 +9,12 @@
   <Application.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
-        <ResourceInclude Source="avares://BlazmaSandbox/Styles/Tokens.axaml" />
+        <ResourceInclude Source="avares://NakhlaSandbox/Styles/Tokens.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>
   <Application.Styles>
     <FluentTheme />
-    <StyleInclude Source="avares://BlazmaSandbox/Styles/Controls.axaml" />
+    <StyleInclude Source="avares://NakhlaSandbox/Styles/Controls.axaml" />
   </Application.Styles>
 </Application>

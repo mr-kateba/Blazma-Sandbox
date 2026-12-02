@@ -2,7 +2,7 @@
 
 [العربية](CONTRIBUTING.md) · **English**
 
-Thanks for helping. These rules keep Blazma Sandbox safe and honest.
+Thanks for helping. These rules keep Nakhla Sandbox safe and honest.
 
 ## Ground rules
 
@@ -20,7 +20,6 @@ Thanks for helping. These rules keep Blazma Sandbox safe and honest.
 
 - .NET SDK 10.0.100 or newer (see `global.json`)
 - Windows 10/11 Pro or Enterprise with *Windows Sandbox* enabled to test real analyses.
-  Everything else, including demo mode and all tests, also runs on Linux and macOS.
 
 ```bash
 dotnet build Blazma.Sandbox.slnx
@@ -45,7 +44,7 @@ dotnet run --project tools/Blazma.Screenshots -- out en        # or: out ar · o
 | Code running *inside* the sandbox | `src/Blazma.Agent` |
 | Database | `src/Blazma.Storage` |
 | Exports | `src/Blazma.Reporting` |
-| Ask Blazma, reputation | `src/Blazma.Intelligence` |
+| Ask Nakhla Sandbox, reputation | `src/Blazma.Intelligence` |
 | UI | `src/Blazma.App` |
 
 See [docs/ARCHITECTURE.en.md](docs/ARCHITECTURE.en.md).

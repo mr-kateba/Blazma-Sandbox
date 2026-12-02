@@ -124,7 +124,7 @@ public sealed class MispExporter : IReportExporter
         foreach (var o in others.OrderBy(o => o.Category, StringComparer.Ordinal).ThenBy(o => o.Type, StringComparer.Ordinal).ThenBy(o => o.Value, StringComparer.Ordinal))
             Add(o.Type, o.Category, o.Value, o.ToIds, o.Comment);
 
-        Add("comment", "Other", InteropData.VerdictSentence(a, options.Language), false, "Blazma Sandbox verdict and disclaimer.");
+        Add("comment", "Other", InteropData.VerdictSentence(a, options.Language), false, "Nakhla Sandbox verdict and disclaimer.");
 
         var tags = new JsonArray();
         if (_tlpTag is not null) tags.Add(Tag(_tlpTag));
@@ -136,7 +136,7 @@ public sealed class MispExporter : IReportExporter
         var ev = new JsonObject
         {
             ["uuid"] = DeterministicId.For("misp-event", id),
-            ["info"] = $"{(a.IsDemo ? "[DEMO] " : "")}Blazma Sandbox analysis of {fileName}: {VerdictText.Of(a.Risk.Verdict, "en")} (risk score {a.Risk.Score}/100)",
+            ["info"] = $"{(a.IsDemo ? "[DEMO] " : "")}Nakhla Sandbox analysis of {fileName}: {VerdictText.Of(a.Risk.Verdict, "en")} (risk score {a.Risk.Score}/100)",
             ["date"] = InteropData.Day(a.StartedAt),
             ["threat_level_id"] = ThreatLevelFor(a.Risk.Verdict),
             ["analysis"] = a.FinalStage == AnalysisStage.Completed ? "2" : "1",

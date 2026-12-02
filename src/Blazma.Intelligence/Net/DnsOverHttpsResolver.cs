@@ -138,7 +138,7 @@ public sealed partial class DnsOverHttpsResolver : IHostDomainResolver
 
             using var json = JsonDocument.Parse(reply.Body, SafeText.JsonOptions);
             var root = json.RootElement;
-            if (root.ValueKind != JsonValueKind.Object || SafeText.Integer(root, "Status") is not { } status) return (-1, [], "The resolver sent an answer Blazma could not read.");
+            if (root.ValueKind != JsonValueKind.Object || SafeText.Integer(root, "Status") is not { } status) return (-1, [], "The resolver sent an answer Nakhla Sandbox could not read.");
             if (status is not (0 or 3)) return ((int)status, [], $"The resolver returned DNS error {status.ToString(CultureInfo.InvariantCulture)}.");
 
             var wanted = type == "A" ? 1 : 28;
@@ -173,7 +173,7 @@ public sealed partial class DnsOverHttpsResolver : IHostDomainResolver
         }
         catch (JsonException)
         {
-            return (-1, [], "The resolver sent an answer Blazma could not read.");
+            return (-1, [], "The resolver sent an answer Nakhla Sandbox could not read.");
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException)
         {

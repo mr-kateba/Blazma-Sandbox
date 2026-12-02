@@ -2,7 +2,7 @@
 
 [العربية](YARA.md) · **English**
 
-Blazma Sandbox scans samples, dropped files and memory with YARA rules using its own
+Nakhla Sandbox scans samples, dropped files and memory with YARA rules using its own
 managed engine (`src/Blazma.Analysis/Yara/`). There is no native libyara: rule files come
 from users and the internet, and the scanned bytes are hostile, so the engine is written in
 safe C#, bounds every search, and rejects what it cannot do exactly.

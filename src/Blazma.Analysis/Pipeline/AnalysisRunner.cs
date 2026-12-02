@@ -172,7 +172,7 @@ public sealed class AnalysisRunner(AnalysisEngine engine, IAnalysisRepository re
         {
             Report();
             if (!result.Sample.IsExecutableKind)
-                throw new AnalysisFailedException("Blazma cannot run this type of file. Supported types: EXE, DLL, MSI, PowerShell, batch and Windows script files, and shortcuts.");
+                throw new AnalysisFailedException("Nakhla Sandbox cannot run this type of file. Supported types: EXE, DLL, MSI, PowerShell, batch and Windows script files, and shortcuts.");
 
             var availability = await provider.CheckAvailabilityAsync(options.Network, cancellationToken).ConfigureAwait(false);
             if (!availability.IsReady)

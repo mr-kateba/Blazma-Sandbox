@@ -41,7 +41,6 @@
           <Border Classes="card">
             <StackPanel>
               <Grid Classes="setting" ColumnDefinitions="*,220"><StackPanel><TextBlock Text="{l:T SetTheme}" /><TextBlock Classes="caption" Text="{l:T SetThemeHelp}" /></StackPanel><ComboBox Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" HorizontalAlignment="Stretch" /></Grid>
-              <Grid Classes="setting" ColumnDefinitions="*,220"><StackPanel><TextBlock Text="{l:T SetAccent}" /><TextBlock Classes="caption" Text="{l:T SetAccentHelp}" /></StackPanel><ComboBox Grid.Column="1" ItemsSource="{Binding Accents}" SelectedItem="{Binding Accent}" HorizontalAlignment="Stretch" /></Grid>
               <Grid Classes="setting" ColumnDefinitions="*,220"><TextBlock Text="{l:T SetDensity}" VerticalAlignment="Center" /><ComboBox Grid.Column="1" ItemsSource="{Binding Densities}" SelectedItem="{Binding Density}" HorizontalAlignment="Stretch" /></Grid>
               <Grid Classes="setting" ColumnDefinitions="*,220,60"><TextBlock Text="{l:T SetUiScale}" VerticalAlignment="Center" /><Slider Grid.Column="1" Minimum="90" Maximum="130" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding UiScale}" /><TextBlock Grid.Column="2" Classes="mono" Text="{Binding UiScaleText}" VerticalAlignment="Center" HorizontalAlignment="Right" /></Grid>
             </StackPanel>
@@ -335,7 +334,7 @@
         <!-- About -->
         <Border Classes="card" IsVisible="{Binding ShowAbout}">
           <StackPanel Spacing="10">
-            <TextBlock Classes="h2" Text="Blazma Sandbox" />
+            <TextBlock Classes="h2" Text="Nakhla Sandbox" />
             <TextBlock Classes="mono"><Run Text="v" /><Run Text="{Binding Version}" /></TextBlock>
             <TextBlock Classes="body" Text="{l:T AboutBody}" />
             <TextBlock Classes="body" Text="{l:T AboutPurpose}" Foreground="{DynamicResource MutedBrush}" />

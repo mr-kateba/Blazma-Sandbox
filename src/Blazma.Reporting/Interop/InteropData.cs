@@ -144,8 +144,8 @@ internal static class InteropData
         var verdict = VerdictText.Of(a.Risk.Verdict, language);
         var parts = new List<string>
         {
-            ar ? $"حكم Blazma Sandbox: {verdict} (درجة الخطورة {a.Risk.Score}/100) من تحليل ديناميكي واحد."
-               : $"Blazma Sandbox verdict: {verdict} (risk score {a.Risk.Score}/100) from one dynamic analysis.",
+            ar ? $"حكم Nakhla Sandbox: {verdict} (درجة الخطورة {a.Risk.Score}/100) من تحليل ديناميكي واحد."
+               : $"Nakhla Sandbox verdict: {verdict} (risk score {a.Risk.Score}/100) from one dynamic analysis.",
             ar ? RiskAssessment.DisclaimerAr : RiskAssessment.Disclaimer,
         };
         if (a.Risk.Verdict == Verdict.LowRisk)
